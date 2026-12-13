@@ -1,0 +1,7 @@
+# Emerald Solutions - Search Engine Crawling Policy
+# Water Engineering, Geophysical Surveys & Borehole Systems
+User-agent: *
+Allow: /
+
+# Sitemap Location
+Sitemap: https://emeraldsolutions.ng/sitemap.xml

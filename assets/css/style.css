@@ -1,0 +1,517 @@
+/* ==========================================================================
+   Emerald Solutions - Bespoke Design System
+   Art-directed by Claude Frontend Design Principles
+   Palette: Deep Aquifer Navy, Viridian Mineral, Alluvial Sandstone & Copper
+   ========================================================================== */
+
+:root {
+  /* Grounded Hydrogeological Palette */
+  --aquifer-deep: #0a1926;        /* Subterranean groundwater depth */
+  --aquifer-surface: #102436;     /* Deep slate surface */
+  --viridian-core: #0b7a63;       /* Pure mineral water vitality */
+  --viridian-dark: #074e3f;       /* Deep viridian */
+  --viridian-light: #10b981;      /* Crisp emerald */
+  --viridian-wash: #edf7f4;       /* Soft mineral tint */
+  
+  --alluvial-canvas: #f8f7f4;     /* Natural limestone/sandstone warm white ground */
+  --alluvial-surface: #ffffff;    /* Clean card white */
+  --alluvial-border: #e6e4dc;     /* Earth-toned structural border */
+  --alluvial-subtle: #f0eee6;     /* Subtle division */
+
+  --copper-winding: #c26127;      /* Pure copper motor windings & MART cables */
+  --copper-wash: #fbf1ea;         /* Copper accent tint */
+  --amber-solar: #b45309;         /* Off-grid solar energy */
+  --alert-trip: #be123c;          /* Voltage monitor cutoff */
+
+  --type-primary: #15222e;        /* High-contrast ink for body */
+  --type-muted: #536575;          /* Secondary geological grey */
+  --type-light: #8ba0b2;          /* Tertiary structural note */
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  color: var(--type-primary);
+  background-color: var(--alluvial-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, .font-heading {
+  font-family: 'Archivo', 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-variation-settings: "wdth" 106;
+  letter-spacing: -0.025em;
+}
+
+h1 {
+  font-size: clamp(2.35rem, 5.2vw, 3.85rem);
+  line-height: 1.08;
+  font-weight: 800;
+}
+
+h2 {
+  font-size: clamp(1.85rem, 3.6vw, 2.4rem);
+  line-height: 1.16;
+  font-weight: 800;
+}
+
+h3 {
+  font-size: 1.2rem;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+/* Tabular numerals for engineering figures, depths, and phone numbers */
+.tabular-nums, #depth-val-display, table td {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Restrained, tactile surface transitions (no generic SaaS floating shadow kit) */
+.hover-lift {
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: none;
+}
+
+.hover-lift:hover {
+  box-shadow: 0 8px 20px -8px rgba(10, 25, 38, 0.08);
+}
+
+/* Background Canvas Utilities */
+.bg-canvas {
+  background-color: var(--alluvial-canvas);
+}
+
+.bg-dark-surface {
+  background-color: #0b1324;
+}
+
+/* Modern Web Guidance: Form Validation using :user-valid and :user-invalid */
+.field {
+  position: relative;
+  margin-bottom: 1.25rem;
+}
+
+.field .hint {
+  display: block;
+  color: #64748b;
+  font-size: 0.82rem;
+  margin-bottom: 0.35rem;
+  font-weight: 500;
+}
+
+.field .error-msg {
+  display: none;
+  color: #dc2626;
+  font-size: 0.8rem;
+  margin-top: 0.35rem;
+  font-weight: 600;
+}
+
+/* Only display error styling after user has finished interaction */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid,
+input.user-invalid-fallback,
+select.user-invalid-fallback,
+textarea.user-invalid-fallback {
+  border-color: #dc2626 !important;
+  background-color: #fef2f2 !important;
+  color: #991b1b !important;
+}
+
+input:user-invalid + .error-msg,
+select:user-invalid + .error-msg,
+textarea:user-invalid + .error-msg,
+input.user-invalid-fallback + .error-msg,
+select.user-invalid-fallback + .error-msg,
+textarea.user-invalid-fallback + .error-msg {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+/* Subtle success indicator on :user-valid */
+input:user-valid:not(:placeholder-shown),
+select:user-valid,
+textarea:user-valid:not(:placeholder-shown),
+input.user-valid-fallback:not(:placeholder-shown) {
+  border-color: #059669 !important;
+}
+
+/* Accessible focus ring across all inputs */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #059669;
+  outline-offset: 2px;
+}
+
+/* Modal and Lightbox Styling */
+.lightbox-modal {
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.lightbox-modal.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #059669;
+}
+
+/* ==========================================================================
+   Motion System (Authored Deceleration, Springs & Accessible Feedback)
+   Governed by Impeccable animate.md and Framer Motion spring physics
+   ========================================================================== */
+
+/* Button & Control Micro-Interactions (Framer Motion style spring feedback) */
+.btn-motion {
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.btn-motion:hover {
+  transform: translateY(-1.5px);
+}
+.btn-motion:active {
+  transform: scale(0.98) translateY(0);
+}
+
+/* Focal Moment: Living Water Access Subsurface Wave Breathing */
+@keyframes waterWaveGlow {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.18);
+  }
+  50% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 10px rgba(5, 150, 105, 0);
+  }
+}
+
+.focal-water-badge {
+  animation: waterWaveGlow 4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Progressive Enhancement Scroll-Driven Reveals */
+/* Header Scroll Progress Bar */
+#scroll-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #074e3f 0%, #0b7a63 60%, #10b981 100%);
+  transition: width 0.08s ease-out;
+  will-change: width;
+  z-index: 50;
+  pointer-events: none;
+}
+
+/* Restrained Section & Surface Presence (Claude Design Discipline) */
+.motion-ready .motion-reveal,
+.motion-ready .motion-reveal.is-visible,
+.motion-ready .motion-card,
+.motion-ready .motion-card.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Strict Accessibility: prefers-reduced-motion path */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .motion-ready .motion-reveal,
+  .motion-ready .motion-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .btn-motion:hover,
+  .btn-motion:active,
+  .hover-lift:hover {
+    transform: none !important;
+  }
+  .focal-water-badge {
+    animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Interactive Water Compare Slider
+   ========================================================================== */
+.compare-container {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.compare-handle-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: #ffffff;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.compare-knob {
+  pointer-events: auto;
+  cursor: ew-resize;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.compare-knob:hover,
+.compare-knob:focus-visible {
+  transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.35);
+}
+
+.compare-knob:active {
+  transform: translate(-50%, -50%) scale(0.95);
+}
+
+/* ==========================================================================
+   Modern Product Rail & Carousel Styles
+   ========================================================================== */
+.product-rail {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  padding-bottom: 0.75rem;
+  gap: 1.5rem;
+}
+
+.product-rail::-webkit-scrollbar {
+  height: 6px;
+}
+.product-rail::-webkit-scrollbar-track {
+  background: var(--alluvial-subtle);
+  border-radius: 9999px;
+}
+.product-rail::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.product-rail::-webkit-scrollbar-thumb:hover {
+  background: var(--viridian-core);
+}
+
+.product-rail-card {
+  flex: 0 0 88%;
+  max-width: 88%;
+  scroll-snap-align: start;
+  border-color: var(--alluvial-border) !important;
+  background-color: var(--alluvial-surface);
+}
+
+@media (min-width: 640px) {
+  .product-rail-card {
+    flex: 0 0 46%;
+    max-width: 46%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-rail-card {
+    flex: 0 0 31%;
+    max-width: 31%;
+  }
+}
+
+@media (min-width: 1280px) {
+  .product-rail-card {
+    flex: 0 0 23.5%;
+    max-width: 23.5%;
+  }
+}
+
+/* Grid layout mode when filtered or toggled */
+.product-grid-mode {
+  display: grid !important;
+  grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+  overflow-x: visible !important;
+}
+
+@media (min-width: 640px) {
+  .product-grid-mode {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-grid-mode {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .product-grid-mode {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+.product-grid-mode .product-rail-card {
+  flex: none !important;
+  max-width: 100% !important;
+}
+
+/* ==========================================================================
+   Hero Video Background & Playback Controls
+   ========================================================================== */
+#hero-bg-video {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  transition: opacity 0.4s ease;
+}
+
+#hero-bg-video.is-paused {
+  opacity: 0.75;
+}
+
+#hero-video-toggle {
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+#hero-video-toggle:hover {
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #hero-bg-video {
+    animation: none !important;
+  }
+}
+
+/* Print styling for project estimator quotes */
+@media print {
+  header, footer, .no-print, .floating-actions {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+}
+
+
+/* ==========================================================================
+   Header & Nav Link Styling
+   ========================================================================== */
+.site-nav-link {
+  color: #334155;
+  font-weight: 600;
+  font-size: 0.875rem;
+  transition: color 0.15s ease;
+  position: relative;
+  padding: 0.25rem 0;
+}
+.site-nav-link:hover {
+  color: var(--viridian-core);
+}
+
+/* ==========================================================================
+   Liquid Glass Optical Refraction Styling
+   Apple-style liquid glass for hero card, badges, and groundwork panel
+   ========================================================================== */
+.liquid-glass-panel {
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(10, 25, 38, 0.52) 0%, rgba(7, 18, 28, 0.72) 100%);
+  box-shadow:
+    0 24px 60px rgba(4, 10, 16, 0.65),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35),
+    inset 0 -8px 24px rgba(11, 122, 99, 0.12),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+  position: relative;
+  overflow: hidden;
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.liquid-glass-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 40%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+  border-radius: inherit;
+  z-index: 1;
+}
+
+.liquid-glass-panel:hover {
+  transform: translateY(-3px);
+  box-shadow:
+    0 30px 70px rgba(4, 10, 16, 0.75),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.45),
+    inset 0 -8px 24px rgba(11, 122, 99, 0.18),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+.liquid-glass-badge {
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(10, 25, 38, 0.68), rgba(7, 18, 28, 0.82));
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+}
+
+.liquid-glass-strip {
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(10, 25, 38, 0.52), rgba(7, 18, 28, 0.68));
+  box-shadow:
+    0 12px 30px rgba(0, 0, 0, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 3D Canvas primary background layer */
+#hero-water-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  mix-blend-mode: normal;
+}
