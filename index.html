@@ -15,15 +15,14 @@
   <meta property="og:type" content="website">
   <meta property="og:image" content="assets/images/logo.png">
 
-  <!-- Google Fonts: Inter Tight, Inter & Caveat -->
+  <!-- Google Fonts: Inter Tight, Inter & Caveat (non-blocking so slow mobile networks never stall paint) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap"></noscript>
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Stylesheet -->
+  <!-- Compiled Local Stylesheets (zero external render-blocking dependencies) -->
+  <link rel="stylesheet" href="assets/css/tailwind.css">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body class="bg-[#F5F8EF] text-[#101410] antialiased selection:bg-[#08482D] selection:text-white min-h-screen flex flex-col">

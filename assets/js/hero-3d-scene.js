@@ -15,6 +15,7 @@
  */
 (function () {
   'use strict';
+  if (typeof window.THREE === 'undefined') return;
 
   const HOTSPOT_CATALOG = {
     pump: {

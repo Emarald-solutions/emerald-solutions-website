@@ -23,6 +23,25 @@ for (const relPath of JS_FILES_TO_CHECK) {
   }
 }
 
+// Compile static Tailwind CSS locally so production never relies on render-blocking cdn.tailwindcss.com
+const tailwindBin = path.join(
+  ROOT,
+  'node_modules',
+  '@tailwindcss',
+  'cli',
+  'dist',
+  'index.mjs'
+);
+const tailwindInput = path.join(ROOT, 'src', 'styles', 'tailwind.css');
+const tailwindOutput = path.join(ROOT, 'assets', 'css', 'tailwind.css');
+if (fs.existsSync(tailwindInput) && fs.existsSync(tailwindBin)) {
+  execFileSync(
+    process.execPath,
+    [tailwindBin, '-i', tailwindInput, '-o', tailwindOutput, '--minify'],
+    { cwd: ROOT, stdio: 'inherit' }
+  );
+}
+
 function copySiteTo(targetDir, cleanFirst) {
   if (cleanFirst) {
     fs.rmSync(targetDir, { recursive: true, force: true });
