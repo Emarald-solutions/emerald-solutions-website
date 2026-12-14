@@ -22,13 +22,22 @@ const MIME_TYPES = {
 };
 
 const server = http.createServer((req, res) => {
-  let reqPath = req.url.split('?')[0];
+  let reqPath = (req.url || '/').split('?')[0];
   if (reqPath === '/') reqPath = '/index.html';
 
-  const filePath = path.join(PUBLIC_DIR, decodeURIComponent(reqPath));
+  let decodedPath;
+  try {
+    decodedPath = decodeURIComponent(reqPath);
+  } catch {
+    res.writeHead(400, { 'Content-Type': 'text/plain' });
+    res.end('400 Bad Request');
+    return;
+  }
+
+  const filePath = path.resolve(PUBLIC_DIR, '.' + (decodedPath.startsWith('/') ? decodedPath : '/' + decodedPath));
 
   // Security: prevent path traversal
-  if (!filePath.startsWith(PUBLIC_DIR)) {
+  if (filePath !== PUBLIC_DIR && !filePath.startsWith(PUBLIC_DIR + path.sep)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;
@@ -51,6 +60,11 @@ const server = http.createServer((req, res) => {
         const parts = range.replace(/bytes=/, '').split('-');
         const start = parseInt(parts[0], 10);
         const end = parts[1] ? parseInt(parts[1], 10) : stats.size - 1;
+        if (Number.isNaN(start) || Number.isNaN(end) || start < 0 || end >= stats.size || start > end) {
+          res.writeHead(416, { 'Content-Range': `bytes */${stats.size}` });
+          res.end();
+          return;
+        }
         const chunksize = end - start + 1;
         const file = fs.createReadStream(filePath, { start, end });
         res.writeHead(206, {
@@ -59,6 +73,7 @@ const server = http.createServer((req, res) => {
           'Content-Length': chunksize,
           'Content-Type': contentType,
         });
+        file.on('error', () => res.destroy());
         file.pipe(res);
         return;
       }
@@ -72,7 +87,9 @@ const server = http.createServer((req, res) => {
       'Pragma': 'no-cache',
       'Expires': '0'
     });
-    fs.createReadStream(filePath).pipe(res);
+    const stream = fs.createReadStream(filePath);
+    stream.on('error', () => res.destroy());
+    stream.pipe(res);
   });
 });
 

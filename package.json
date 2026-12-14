@@ -1,0 +1,14 @@
+{
+  "name": "emerald-solutions",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Emerald Solutions - Water Pump Accessories, Controls & Multi-Stage Water Filters",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node -c server.js && node -c assets/js/store-data.js && node -c assets/js/store-logic.js && node -c assets/js/hero-3d-scene.js && node -c assets/js/main.js",
+    "lint": "node -c server.js && node -c assets/js/store-data.js && node -c assets/js/store-logic.js && node -c assets/js/hero-3d-scene.js && node -c assets/js/main.js",
+    "test": "node --test tests/store-logic.test.js"
+  }
+}
