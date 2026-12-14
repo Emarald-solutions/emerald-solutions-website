@@ -4,6 +4,7 @@ const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
+const PUBLIC_OUT = path.join(ROOT, 'public');
 
 const JS_FILES_TO_CHECK = [
   'server.js',
@@ -22,29 +23,40 @@ for (const relPath of JS_FILES_TO_CHECK) {
   }
 }
 
-fs.rmSync(DIST, { recursive: true, force: true });
-fs.mkdirSync(DIST, { recursive: true });
+function copySiteTo(targetDir, cleanFirst) {
+  if (cleanFirst) {
+    fs.rmSync(targetDir, { recursive: true, force: true });
+  }
+  fs.mkdirSync(targetDir, { recursive: true });
 
-const STATIC_FILES = ['index.html', 'robots.txt', 'sitemap.xml'];
-for (const file of STATIC_FILES) {
-  const src = path.join(ROOT, file);
-  if (fs.existsSync(src)) {
-    fs.copyFileSync(src, path.join(DIST, file));
+  const staticFiles = ['index.html', 'robots.txt', 'sitemap.xml'];
+  for (const file of staticFiles) {
+    const src = path.join(ROOT, file);
+    if (fs.existsSync(src)) {
+      fs.copyFileSync(src, path.join(targetDir, file));
+    }
+  }
+
+  const staticDirs = ['assets', path.join('src', 'assets')];
+  for (const dir of staticDirs) {
+    const src = path.join(ROOT, dir);
+    if (fs.existsSync(src)) {
+      const dest = path.join(targetDir, dir);
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.cpSync(src, dest, { recursive: true });
+    }
   }
 }
 
-const STATIC_DIRS = ['assets', path.join('src', 'assets')];
-for (const dir of STATIC_DIRS) {
-  const src = path.join(ROOT, dir);
-  if (fs.existsSync(src)) {
-    const dest = path.join(DIST, dir);
-    fs.mkdirSync(path.dirname(dest), { recursive: true });
-    fs.cpSync(src, dest, { recursive: true });
-  }
-}
+// Build clean dist/ output and mirror into public/ in case a host dashboard points to public/
+copySiteTo(DIST, true);
+copySiteTo(PUBLIC_OUT, false);
 
 if (!fs.existsSync(path.join(DIST, 'index.html'))) {
   throw new Error('Build failed: dist/index.html was not generated.');
 }
+if (!fs.existsSync(path.join(PUBLIC_OUT, 'index.html'))) {
+  throw new Error('Build failed: public/index.html was not generated.');
+}
 
-console.log('Static build complete -> dist/');
+console.log('Static build complete -> dist/ and public/');

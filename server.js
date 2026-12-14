@@ -21,7 +21,7 @@ const MIME_TYPES = {
   '.txt': 'text/plain; charset=utf-8'
 };
 
-const server = http.createServer((req, res) => {
+function handleRequest(req, res) {
   let reqPath = (req.url || '/').split('?')[0];
   if (reqPath === '/') reqPath = '/index.html';
 
@@ -91,8 +91,13 @@ const server = http.createServer((req, res) => {
     stream.on('error', () => res.destroy());
     stream.pipe(res);
   });
-});
+}
 
-server.listen(PORT, '0.0.0.0', () => {
-  console.log(`Emerald Solutions server running at http://localhost:${PORT}`);
-});
+if (require.main === module && !process.env.VERCEL) {
+  const server = http.createServer(handleRequest);
+  server.listen(PORT, '0.0.0.0', () => {
+    console.log(`Emerald Solutions server running at http://localhost:${PORT}`);
+  });
+}
+
+module.exports = handleRequest;
