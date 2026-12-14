@@ -7,8 +7,8 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node -c server.js && node -c assets/js/store-data.js && node -c assets/js/store-logic.js && node -c assets/js/hero-3d-scene.js && node -c assets/js/main.js",
-    "lint": "node -c server.js && node -c assets/js/store-data.js && node -c assets/js/store-logic.js && node -c assets/js/hero-3d-scene.js && node -c assets/js/main.js",
-    "test": "node --test tests/store-logic.test.js"
+    "build": "node scripts/build.js",
+    "lint": "node -c server.js && node -c scripts/build.js && node -c assets/js/store-data.js && node -c assets/js/store-logic.js && node -c assets/js/carousel-math.js && node -c assets/js/hero-carousel.js && node -c assets/js/hero-3d-scene.js && node -c assets/js/main.js",
+    "test": "node --test tests/carousel-math.test.js tests/store-logic.test.js"
   }
 }
